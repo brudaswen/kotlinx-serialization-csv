@@ -29,14 +29,22 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
     linuxX64()
+	linuxArm64()
 	@Suppress("DEPRECATION")
     macosX64()
     macosArm64()
     mingwX64()
+	js {
+		browser()
+		nodejs()
+	}
     wasmJs {
         browser()
         nodejs()
     }
+	wasmWasi {
+		nodejs()
+	}
 
     jvmToolchain(8)
 
