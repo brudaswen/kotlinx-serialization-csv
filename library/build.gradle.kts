@@ -47,6 +47,7 @@ kotlin {
 	}
 
     jvmToolchain(8)
+	withSourcesJar()
 
     explicitApi()
 
@@ -55,10 +56,6 @@ kotlin {
     compilerOptions {
         optIn.add("kotlin.uuid.ExperimentalUuidApi")
     }
-}
-
-java {
-    withSourcesJar()
 }
 
 tasks.withType<GenerateModuleMetadata> {

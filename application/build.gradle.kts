@@ -19,5 +19,5 @@ kotlin {
     macosArm64()
     mingwX64()
 
-    jvmToolchain(21)
+    jvmToolchain(8)
 }
