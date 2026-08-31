@@ -29,6 +29,7 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
     linuxX64()
+	@Suppress("DEPRECATION")
     macosX64()
     macosArm64()
     mingwX64()
@@ -41,9 +42,7 @@ kotlin {
 
     explicitApi()
 
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     compilerOptions {
         optIn.add("kotlin.uuid.ExperimentalUuidApi")
