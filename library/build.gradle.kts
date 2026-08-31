@@ -57,7 +57,7 @@ tasks.withType<GenerateModuleMetadata> {
     enabled = !isSnapshot()
 }
 
-val dokkaJavadocJar by tasks.registering(Jar::class) {
+val dokkaJavadocJar = tasks.register("dokkaJavadocJar", Jar::class) {
     group = JavaBasePlugin.DOCUMENTATION_GROUP
     description = "Assembles Kotlin docs with Dokka"
     archiveClassifier = "javadoc"
@@ -109,8 +109,8 @@ publishing {
 signing {
     setRequired { !isSnapshot() }
 
-    val signingKey: String? by project
-    val signingPassword: String? by project
+    val signingKey: String? = project.findProperty("signingKey")?.toString()
+    val signingPassword: String? = project.findProperty("signingPassword")?.toString()
     useInMemoryPgpKeys(signingKey, signingPassword)
 
     sign(publishing.publications)
